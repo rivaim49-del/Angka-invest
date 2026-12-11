@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>ANALISIS 4D – RUMUS MISTIK PRO</title>
+<style>
+:root{--bg:#07111f;--panel:#101d30;--panel2:#14243a;--line:#263a55;--text:#edf4ff;--muted:#9eb0c8;--blue:#4e8cff;--cyan:#42d6d0;--gold:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#142b4b 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:760px;margin:auto;padding:20px 14px 42px}.hero{padding:22px 18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#142945,#101d30 65%);box-shadow:0 12px 35px #0004}
+.kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(23px,6vw,34px);line-height:1.15;margin:8px 0}.hero p{margin:8px 0 0;color:var(--muted)}
+.card{margin-top:14px;padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+h2{font-size:17px;margin:0 0 12px}.hint{color:var(--muted);font-size:12px}
+label{display:block;font-weight:700;margin:10px 0 6px}textarea,input{width:100%;background:#091525;border:1px solid #314968;border-radius:11px;color:var(--text);padding:12px;font:inherit;outline:none}textarea{min-height:104px;resize:vertical}textarea:focus,input:focus{border-color:var(--blue)}
+button{border:0;border-radius:11px;padding:11px 15px;background:var(--blue);color:white;font-weight:800;font-size:14px;cursor:pointer}button.secondary{background:#213651;color:#dceaff}button:active{transform:scale(.98)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.result{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}.result .name{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.7px}.digits{font-size:25px;letter-spacing:3px;font-weight:900;color:#77a7ff;overflow-wrap:anywhere;margin:6px 0}.sub{font-size:11px;color:var(--muted)}
+.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#0a1728;padding:7px 10px;border-radius:9px;font-weight:800;letter-spacing:1px}.strong{color:#ff8585}.medium{color:var(--gold)}.weak{color:#7edbc4}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase}.num{font-variant-numeric:tabular-nums;font-weight:800}
+.formulas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.formula{background:#0b192b;border:1px solid var(--line);border-radius:11px;padding:10px}.formula b{display:block;margin-bottom:5px;color:var(--cyan)}.pairs{font-size:13px;line-height:1.8;color:#c8d8ee}
+.notice{font-size:12px;color:var(--muted);border-left:3px solid var(--gold);padding-left:10px;margin-top:13px}
+.hidden{display:none}.footer{text-align:center;color:#7388a4;font-size:11px;margin-top:20px}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.digits{font-size:21px}.formulas{grid-template-columns:repeat(2,1fr)}.wrap{padding:12px 10px 30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="kicker">TOOLS ANALISIS POLA ANGKA</div>
+ <h1>ANALISIS 4D<br>RUMUS MISTIK PRO</h1>
+ <p>ML • Mistik Baru • Index • Tysen • Mistik 0 • Mistik 9</p>
+</header>
+
+<section class="card">
+ <h2>01. Masukkan angka result</h2>
+ <label for="history">Data result 4D</label>
+ <textarea id="history" placeholder="Contoh, satu result per baris:
+4117
+7440
+0773
+3006"></textarea>
+ <div class="hint">Masukkan satu atau beberapa result 4 digit. Baris paling atas dianggap result terbaru. Angka nol di depan tetap dihitung.</div>
+ <div class="actions">
+  <button id="analyze">ANALISIS SEKARANG</button>
+  <button class="secondary" id="sample">CONTOH DATA</button>
+  <button class="secondary" id="clear">HAPUS</button>
+ </div>
+ <div id="error" class="notice hidden" role="alert"></div>
+</section>
+
+<section id="output" class="hidden">
+ <div class="card">
+  <h2>02. Hasil utama – 8 digit</h2>
+  <div class="grid" id="mainResults"></div>
+  <div class="notice">AS memakai posisi digit pertama, COP posisi kedua, KEPALA posisi ketiga, dan EKOR posisi keempat dari setiap result yang dimasukkan. Urutan digit diurutkan berdasarkan skor hitungan rumus.</div>
+ </div>
+ <div class="card">
+  <h2>03. Kekuatan angka BBFS</h2>
+  <div id="strength"></div>
+  <p class="hint">Kategori kuat/sedang/lemah ditentukan relatif terhadap skor pada data yang dimasukkan, bukan peluang menang.</p>
+ </div>
+ <div class="card">
+  <h2>04. Frekuensi dan skor angka</h2>
+  <div style="overflow-x:auto"><table><thead><tr><th>Angka</th><th>Skor</th><th>Frekuensi dasar</th><th>Kategori</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+ </div>
+ <div class="card">
+  <h2>05. Rumus pasangan yang digunakan</h2>
+  <div class="formulas" id="formulaList"></div>
+ </div>
+ <div class="actions"><button class="secondary" id="copyAll">SALIN SEMUA HASIL</button></div>
+</section>
+<div class="footer">ANALISIS 4D PRO • Pengolahan pola untuk hiburan • Bukan jaminan hasil</div>
+</div>
+<script>
+const formulas = {
+ "ML – Mistik Lama":[["0","1"],["2","5"],["3","8"],["4","7"],["6","9"]],
+ "Mb – Mistik Baru":[["0","8"],["2","6"],["3","9"],["4","5"],["7","1"]],
+ "Indx – Index":[["0","5"],["2","7"],["3","8"],["4","9"],["1","6"]],
+ "Ty – Tysen":[["0","7"],["2","9"],["3","6"],["4","1"],["5","8"]],
+ "M0 – Mistik 0":[["0","6"],["1","5"],["2","8"],["3","7"],["4","9"]],
+ "M9 – Mistik 9":[["0","9"],["1","8"],["2","7"],["3","6"],["4","5"]]
+};
+const $=id=>document.getElementById(id);
+function partner(d,pairs){for(const [a,b] of pairs){if(d===a)return b;if(d===b)return a;}return d;}
+function analyze(){
+ const raw=$("history").value.trim().split(/\s+/).filter(Boolean);
+ const data=raw.filter(x=>/^\d{4}$/.test(x));
+ if(!data.length || data.length!==raw.length){$("error").textContent="Masukkan minimal satu result yang masing-masing terdiri dari tepat 4 digit angka."; $("error").classList.remove("hidden");$("output").classList.add("hidden");return;}
+ $("error").classList.add("hidden");
+ // Skor setiap posisi: angka asal mendapat 1 poin, pasangan dari tiap enam rumus mendapat 1 poin.
+ const posScores=Array.from({length:4},()=>Array(10).fill(0));
+ const baseFreq=Array(10).fill(0);
+ const totalScores=Array(10).fill(0);
+ data.forEach(result=>{
+   [...result].forEach((d,pos)=>{
+     baseFreq[+d]++; posScores[pos][+d]++;
+     Object.values(formulas).forEach(pairs=>{
+       const mapped=+partner(d,pairs);
+       posScores[pos][mapped]++;
+     });
+   });
+ });
+ posScores.forEach(scores=>scores.forEach((v,d)=>totalScores[d]+=v));
+ const ranked=Array.from({length:10},(_,d)=>({d:String(d),score:totalScores[d],base:baseFreq[d]}))
+   .sort((a,b)=>b.score-a.score || b.base-a.base || Number(a.d)-Number(b.d));
+ const bbfs=ranked.slice(0,8).map(x=>x.d);
+ const labels=["AS","COP","KEPALA","EKOR"];
+ const posNames=["AS","COP","KEPALA","EKOR"];
+ $("mainResults").innerHTML="";
+ const addCard=(name,digits,detail)=>{const el=document.createElement("div");el.className="result";el.innerHTML=`<div class="name">${name}</div><div class="digits">${digits}</div><div class="sub">${detail}</div>`;$("mainResults").appendChild(el);};
+ addCard("BBFS 8 DIGIT",bbfs.join(""),"8 angka dengan skor gabungan tertinggi");
+ posScores.forEach((scores,i)=>{
+   const order=Array.from({length:10},(_,d)=>d).sort((a,b)=>scores[b]-scores[a]||Number(a)-Number(b)).slice(0,8).join("");
+   addCard(labels[i]+" 8 DIGIT",order,"Berdasarkan posisi "+posNames[i]);
+ });
+ // AS tarung: pasangan angka hasil transformasi dari digit posisi AS, ditampilkan terpisah sebagai 8 kandidat teratas.
+ const asScores=posScores[0];
+ const asTarung=Array.from({length:10},(_,d)=>d).sort((a,b)=>asScores[b]-asScores[a]||Number(a)-Number(b)).slice(0,8).join("");
+ addCard("ANGKA TARUNG AS",asTarung,"8 kandidat posisi AS");
+ const sortedScores=ranked.map(x=>x.score),max=Math.max(...sortedScores),min=Math.min(...sortedScores);
+ const highCut=max-(max-min)*.33,lowCut=min+(max-min)*.33;
+ function category(score){if(score>=highCut)return ["Kuat","strong"];if(score<=lowCut)return ["Lemah","weak"];return ["Sedang","medium"];}
+ const strong=ranked.filter(x=>category(x.score)[0]==="Kuat").map(x=>x.d).join(" ")||"–";
+ const medium=ranked.filter(x=>category(x.score)[0]==="Sedang").map(x=>x.d).join(" ")||"–";
+ const weak=ranked.filter(x=>category(x.score)[0]==="Lemah").map(x=>x.d).join(" ")||"–";
+ $("strength").innerHTML=`<p><b class="strong">KUAT:</b> <span class="pills">${strong.split(" ").map(x=>x==="–"?x:`<span class="pill strong">${x}</span>`).join("")}</span></p><p><b class="medium">SEDANG:</b> <span class="pills">${medium.split(" ").map(x=>x==="–"?x:`<span class="pill medium">${x}</span>`).join("")}</span></p><p><b class="weak">LEMAH:</b> <span class="pills">${weak.split(" ").map(x=>x==="–"?x:`<span class="pill weak">${x}</span>`).join("")}</span></p>`;
+ $("scoreRows").innerHTML=ranked.map(x=>{const [c,cl]=category(x.score);return `<tr><td class="num">${x.d}</td><td class="num">${x.score}</td><td>${x.base}</td><td class="${cl}">${c}</td></tr>`}).join("");
+ $("formulaList").innerHTML=Object.entries(formulas).map(([name,pairs])=>`<div class="formula"><b>${name}</b><div class="pairs">${pairs.map(p=>p.join(" – ")).join("<br>")}</div></div>`).join("");
+ $("output").classList.remove("hidden");
+ window.lastResult={data,bbfs,asTarung,posScores,ranked,strong,medium,weak};
+}
+$("analyze").addEventListener("click",analyze);
+$("sample").addEventListener("click",()=>{$("history").value="4117\n7440\n0773\n3006\n6339\n9662\n2995\n5228";analyze();});
+$("clear").addEventListener("click",()=>{$("history").value="";$("output").classList.add("hidden");$("error").classList.add("hidden");});
+$("copyAll").addEventListener("click",()=>{
+ if(!window.lastResult)return;
+ const r=window.lastResult;
+ const textOut=["ANALISIS 4D – RUMUS MISTIK PRO","Data: "+r.data.join(", "),"BBFS 8: "+r.bbfs.join(""),"ANGKA TARUNG AS 8: "+r.asTarung,...["AS","COP","KEPALA","EKOR"].map((n,i)=>n+" 8: "+Array.from({length:10},(_,d)=>d).sort((a,b)=>r.posScores[i][b]-r.posScores[i][a]||a-b).slice(0,8).join("")),"KUAT: "+r.strong,"SEDANG: "+r.medium,"LEMAH: "+r.weak,"Catatan: analisis pola hiburan, bukan jaminan hasil."].join("\n");
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(textOut).then(()=>alert("Hasil berhasil disalin." )).catch(()=>prompt("Salin hasil berikut:",textOut));}else prompt("Salin hasil berikut:",textOut);
+});
+</script>
+</body>
+  </html>
